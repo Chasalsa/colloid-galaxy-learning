@@ -1,0 +1,255 @@
+/* src/App.css */
+
+/* 1. Import Font Wajib (Bubblegum Sans) */
+@import url('https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap');
+
+/* 2. Style Global dan Reset */
+body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* 3. Semua Kelas Kustom dan Animasi dari HTML Asli */
+
+.magic-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+}
+    
+.galaxy-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Menggunakan background sesuai kode aslimu */
+    background: radial-gradient(ellipse at top, #1e1b4b 0%, #0f172a 50%, #020617 100%);
+    overflow: hidden;
+    z-index: 0;
+}
+    
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 60px 70px, #fff, transparent),
+        radial-gradient(1px 1px at 50px 50px, #ddd, transparent),
+        radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 90px 10px, #eee, transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 5s ease-in-out infinite;
+    opacity: 0.8;
+}
+    
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+    
+.galaxy-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: float-orb 8s ease-in-out infinite;
+}
+    
+@keyframes float-orb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.1); }
+    66% { transform: translate(-30px, 30px) scale(0.9); }
+}
+    
+.glow-text {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3);
+}
+    
+.card-glow {
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+}
+    
+.card-glow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+}
+    
+.neon-border {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5), inset 0 0 10px rgba(102, 126, 234, 0.2);
+}
+    
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+    
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+    
+@keyframes bounce-astronaut {
+    0%, 100% { transform: translateY(0px) rotate(-5deg); }
+    50% { transform: translateY(-30px) rotate(5deg); }
+}
+    
+.astronaut-bounce {
+    animation: bounce-astronaut 4s ease-in-out infinite;
+}
+    
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.8); }
+}
+    
+.pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+    
+.draggable {
+    cursor: grab;
+    transition: all 0.2s;
+}
+    
+.draggable:active {
+    cursor: grabbing;
+    opacity: 0.7;
+}
+    
+.drop-zone {
+    min-height: 120px;
+    transition: all 0.3s;
+}
+    
+.drop-zone.drag-over {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2)) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.6), inset 0 0 25px rgba(255, 255, 255, 0.2) !important;
+    transform: scale(1.02);
+}
+    
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+    
+.sparkle {
+    animation: sparkle 1s ease-in-out;
+}
+    
+.bubble-font {
+    font-family: 'Bubblegum Sans', cursive;
+}
+    
+.tyndall-demo {
+    position: relative;
+    height: 200px;
+}
+    
+.light-beam {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%);
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+    
+.light-beam.active {
+    opacity: 1;
+}
+    
+.scattered-light {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+    
+.scattered-light.active {
+    opacity: 1;
+}
+    
+.dialog-bubble {
+    position: relative;
+    padding: 24px 28px;
+    margin-bottom: 30px;
+    animation: fadeIn 0.5s ease-in;
+    border: 3px solid;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+    
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+    
+.dialog-left {
+    border-radius: 30px 30px 30px 8px;
+    background-color: white;
+    border-color: #a78bfa;
+}
+    
+.dialog-right {
+    border-radius: 30px 30px 8px 30px;
+    background-color: white;
+    border-color: #f9a8d4;
+}
+    
+.dialog-bubble::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: inherit;
+    border: 3px solid;
+}
+    
+.dialog-bubble::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: inherit;
+    border: 3px solid;
+}
+    
+.dialog-left::before {
+    top: -15px;
+    left: 25px;
+    border-color: #a78bfa;
+    background-color: white;
+}
+    
+.dialog-left::after {
+    top: -28px;
+    left: 15px;
+    border-color: #a78bfa;
+    background-color: white;
+}
+    
+.dialog-right::before {
+    top: -15px;
+    right: 25px;
+    border-color: #f9a8d4;
+    background-color: white;
+}
+    
+.dialog-right::after {
+    top: -28px;
+    right: 15px;
+    border-color: #f9a8d4;
+    background-color: white;
+}
